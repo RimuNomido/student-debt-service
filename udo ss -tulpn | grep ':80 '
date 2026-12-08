@@ -1,0 +1,20 @@
+[0;1;31m×[0m caddy.service - Caddy
+     Loaded: loaded (]8;;file://VM-878673/usr/lib/systemd/system/caddy.service/usr/lib/systemd/system/caddy.service]8;;; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: [0;1;31mfailed[0m (Result: exit-code) since Tue 2026-12-08 18:11:27 UTC; 4s ago
+   Duration: 28ms
+       Docs: ]8;;https://caddyserver.com/docs/https://caddyserver.com/docs/]8;;
+    Process: 195150 ExecStart=/usr/bin/caddy run --environ --config /etc/caddy/Caddyfile [0;1;31m(code=exited, status=1/FAILURE)[0m
+   Main PID: 195150 (code=exited, status=1/FAILURE)
+     Status: "[0;1;36mloading new config: http app module: start: listening on :80: listen tcp :80: bind: address already in use[0m"
+        CPU: 237ms
+
+Dec 08 18:11:27 VM-878673 caddy[195150]: {"level":"info","ts":1796753487.2406063,"logger":"http.auto_https","msg":"server is listening only on the HTTPS port but has no TLS connection policies; adding one to enable TLS","server_name":"srv0","https_port":443}
+Dec 08 18:11:27 VM-878673 caddy[195150]: {"level":"info","ts":1796753487.2417035,"logger":"http.auto_https","msg":"enabling automatic HTTP->HTTPS redirects","server_name":"srv0"}
+Dec 08 18:11:27 VM-878673 caddy[195150]: {"level":"warn","ts":1796753487.2417452,"logger":"http.auto_https","msg":"server is listening only on the HTTP port, so no automatic HTTPS will be applied to this server","server_name":"srv1","http_port":80}
+Dec 08 18:11:27 VM-878673 caddy[195150]: {"level":"info","ts":1796753487.2440343,"logger":"http","msg":"servers shutting down with eternal grace period"}
+Dec 08 18:11:27 VM-878673 caddy[195150]: {"level":"info","ts":1796753487.240955,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0x17f08f5fd780"}
+Dec 08 18:11:27 VM-878673 caddy[195150]: {"level":"info","ts":1796753487.2444544,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0x17f08f5fd780"}
+Dec 08 18:11:27 VM-878673 caddy[195150]: {"level":"error","ts":1796753487.2447538,"msg":"loading initial config: loading new config: http app module: start: listening on :80: listen tcp :80: bind: address already in use"}
+Dec 08 18:11:27 VM-878673 systemd[1]: Started caddy.service - Caddy.
+Dec 08 18:11:27 VM-878673 systemd[1]: [0;1;39m[0;1;31m[0;1;39mcaddy.service: Main process exited, code=exited, status=1/FAILURE[0m
+Dec 08 18:11:27 VM-878673 systemd[1]: [0;1;38;5;185m[0;1;39m[0;1;38;5;185mcaddy.service: Failed with result 'exit-code'.[0m

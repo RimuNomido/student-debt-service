@@ -1,0 +1,346 @@
+/* ===================== ОБЩЕЕ ===================== */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+  background: #eef2f7;
+  color: #0f1a33;
+}
+h1 { margin: 0; }
+button { font-family: inherit; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; white-space: nowrap;
+}
+.pill .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.pill-red { background: #fde4e4; color: #e53935; }
+.pill-red .dot, .pill-red::before { background: #e53935; }
+.pill-yellow { background: #fff3c4; color: #b68a00; }
+.pill-yellow .dot { background: #f5b800; }
+.pill-green { background: #d9f4e2; color: #1d8f4e; }
+.pill-green .dot { background: #1d8f4e; }
+.pill-red .dot { background: #e53935; }
+.stu-empty, .tch-empty { text-align: center; color: #6b7690; padding: 24px; }
+.stu-error, .tch-error { background: #fde4e4; color: #d32f2f; padding: 10px 12px; border-radius: 8px; margin: 10px 0; }
+
+/* ===================== ЛОГИН ===================== */
+.login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0c2a5e; }
+.login-card { background: #fff; padding: 32px; border-radius: 16px; width: 380px; display: flex; flex-direction: column; gap: 14px; }
+.login-card h1 { font-size: 22px; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.field input { padding: 9px 10px; border: 1px solid #e3e8f2; border-radius: 8px; font: inherit; }
+.hint { font-size: 12px; color: #6b7690; }
+.btn-primary-login { background: #1f5bd6; color: #fff; border: none; border-radius: 10px; padding: 11px; font-size: 15px; cursor: pointer; }
+.btn-primary-login:disabled { opacity: .6; }
+
+/* ===================== ЛОГОТИП (светлый, студент) ===================== */
+.logo-uni { display: flex; align-items: center; gap: 8px; }
+.logo-uni-mark { flex-shrink: 0; }
+.logo-uni-name { color: #1f5bd6; font-size: 22px; font-weight: 500; letter-spacing: -0.4px; line-height: 1; }
+.logo-uni-sub { color: #1f5bd6; font-size: 7.5px; line-height: 1.15; margin-top: 2px; }
+
+/* ===================== ЛОГОТИП (тёмный, преподаватель) ===================== */
+.logo-uni-dark { padding: 6px 8px 24px; }
+.logo-uni-dark-name { color: #3d7bff; font-size: 30px; font-weight: 400; letter-spacing: -0.5px; line-height: 1; }
+.logo-uni-dark-sub { color: #6f97d6; font-size: 11px; line-height: 1.2; margin-top: 2px; }
+
+/* =====================================================
+   СТРАНИЦА СТУДЕНТА (по скриншоту студента)
+   ===================================================== */
+.stu-app { min-height: 100vh; background: #eef2f7; padding: 20px 20px 24px; }
+
+.stu-header {
+  background: #fff; border-radius: 14px; height: 88px; padding: 0 26px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  box-shadow: 0 1px 2px rgba(15, 26, 51, .05);
+}
+.stu-logo { height: 80px; width: auto; display: block; }
+.stu-header-right { display: flex; align-items: center; gap: 22px; }
+.stu-ico { height: 30px; width: auto; display: block; }
+.stu-bell { height: 36px; width: auto; display: block; }
+.stu-logout {
+  background: none; border: 1px solid #e3e8f2; border-radius: 8px; padding: 6px 12px;
+  color: #1f5bd6; cursor: pointer; font: inherit; font-size: 13px;
+}
+.stu-sep { width: 1px; height: 28px; background: #d8deea; }
+.stu-user { font-size: 15px; color: #0f1a33; }
+.stu-avatar { width: 60px; height: 60px; display: block; cursor: pointer; }
+
+.stu-body { display: flex; gap: 14px; margin-top: 16px; align-items: flex-start; }
+
+.stu-sidebar {
+  width: 340px; flex-shrink: 0; background: #fff; border-radius: 14px; padding: 12px 12px;
+  display: flex; flex-direction: column; gap: 2px; box-shadow: 0 1px 2px rgba(15, 26, 51, .05);
+}
+.stu-menu-item {
+  display: flex; align-items: center; gap: 12px; padding: 9px 14px; border-radius: 8px;
+  font-size: 15px; color: #0f1a33; position: relative; cursor: default;
+}
+.stu-menu-item.link { cursor: pointer; }
+.stu-menu-item.link:hover { background: #f4f7fc; }
+.stu-menu-item.active { font-weight: 700; }
+.stu-menu-item.active::before {
+  content: ''; position: absolute; left: -14px; top: 10px; bottom: 10px; width: 3px; background: #1f5bd6; border-radius: 0 2px 2px 0;
+}
+.stu-menu-icon {
+  width: 34px; height: 34px; flex-shrink: 0; display: block;
+  object-fit: contain; object-position: center;
+}
+.stu-menu-icon.stu-menu-icon--full { transform: scale(0.62); }
+.stu-chevron { margin-left: auto; width: 22px; height: 22px; display: block; }
+
+.stu-main { flex: 1; min-width: 0; }
+.stu-card {
+  background: #fff; border-radius: 14px; padding: 30px 34px 40px; min-height: 620px;
+  box-shadow: 0 1px 2px rgba(15, 26, 51, .05);
+}
+.stu-title { font-size: 30px; font-weight: 700; color: #0a1633; letter-spacing: -0.3px; }
+.stu-title-line { height: 3px; width: 294px; background: #1f5bd6; margin-top: 16px; border-radius: 2px; }
+.stu-filter { margin: 32px 0 28px; width: 210px; }
+.stu-filter-label { display: block; font-size: 15px; color: #56627e; margin-bottom: 8px; }
+.stu-select { border-bottom: 2px solid #c8d1e2; padding-bottom: 6px; position: relative; }
+.stu-select select {
+  width: 100%; border: none; background: transparent; font: inherit; font-size: 16px; color: #0f1a33; outline: none;
+  appearance: none; cursor: pointer; padding-right: 22px;
+}
+.stu-select::after {
+  content: ''; position: absolute; right: 4px; top: 8px; width: 7px; height: 7px;
+  border-right: 2px solid #56627e; border-bottom: 2px solid #56627e; transform: rotate(45deg); pointer-events: none;
+}
+
+.stu-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }
+.stu-table thead th {
+  text-align: left; background: #eef4fc; padding: 20px 22px; font-weight: 700; color: #0f1a33;
+}
+.stu-table thead th:first-child { border-radius: 10px 0 0 10px; }
+.stu-table thead th:last-child { border-radius: 0 10px 10px 0; }
+.stu-table td {
+  padding: 22px 22px; border-bottom: 1px solid #eceff5; vertical-align: middle; color: #0f1a33;
+}
+.stu-table tbody tr:last-child td { border-bottom: none; }
+.stu-table tr.row-urgent td { background: #fce8e8; border-bottom: 1px solid #fce8e8; }
+.stu-table tr.row-urgent td:first-child { border-radius: 10px 0 0 10px; }
+.stu-table tr.row-urgent td:last-child { border-radius: 0 10px 10px 0; }
+.date-urgent { color: #e53935; font-weight: 700; }
+.deadline-hint { display: flex; align-items: center; gap: 4px; font-size: 13px; margin-top: 4px; }
+.chip {
+  display: inline-block; background: #e6edfb; color: #0f1a33; padding: 10px 16px;
+  border-radius: 12px; font-size: 14px; line-height: 1.35;
+}
+
+/* =====================================================
+   СТРАНИЦА ПРЕПОДАВАТЕЛЯ (по скриншоту преподавателя)
+   ===================================================== */
+.tch-app { min-height: 100vh; display: flex; background: #eef2f7; }
+
+.tch-sidebar {
+  width: 220px; flex-shrink: 0; background: #031638; color: #fff; padding: 22px 14px;
+  position: sticky; top: 0; height: 100vh; overflow: hidden;
+  background-image: linear-gradient(180deg, hsl(218, 87%, 9%) 0%, #0b2c63 70%, #0a2452 100%);
+}
+.tch-nav { display: flex; flex-direction: column; gap: 6px; }
+.tch-menu-item {
+  display: flex; align-items: center; gap: 14px; padding: 13px 14px; border-radius: 10px;
+  color: #dfe8f8; font-size: 15px; cursor: pointer;
+}
+.tch-menu-item:hover { background: rgba(255,255,255,.06); }
+.tch-menu-item.active { background: #1a4fb0; color: #fff; font-weight: 600; }
+.tch-menu-icon { color: currentColor; flex-shrink: 0; }
+
+.tch-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tch-topbar {
+  height: 64px; display: flex; justify-content: space-between; align-items: center;
+  padding: 0 28px; background: #fff; border-bottom: 1px solid #e3e8f1;
+}
+.tch-topbar-title { color: #0f1a33; font-size: 15px; }
+.tch-user { display: flex; align-items: center; gap: 10px; font-size: 15px; cursor: pointer; margin-left: auto}
+.tch-avatar {
+  width: 38px; height: 38px; border-radius: 50%; background: #e4ebf5;
+  display: inline-flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.tch-caret { color: #56627e; }
+.tch-logout {
+  margin-left: 16px; padding: 6px 16px; border: 1px solid #1e5fd6; border-radius: 8px;
+  background: #fff; color: #1e5fd6; font-size: 14px; cursor: pointer;
+}
+.tch-logout:hover { background: #1e5fd6; color: #fff; }
+
+.tch-content { padding: 26px 28px 34px; display: flex; flex-direction: column; gap: 16px; }
+.tch-title { font-size: 32px; font-weight: 700; color: #0a1633; letter-spacing: -0.4px; }
+.tch-breadcrumb { color: #56627e; font-size: 14px; margin-top: -10px; display: flex; align-items: center; gap: 6px; }
+.tch-bc-icon { color: #56627e; }
+
+.tch-card { background: #fff; border-radius: 12px; box-shadow: 0 1px 2px rgba(15, 26, 51, .05); }
+.tch-add-card { padding: 18px 20px; }
+.tch-btn-primary {
+  display: inline-flex; align-items: center; gap: 8px; background: #1f5bd6; color: #fff; border: none;
+  border-radius: 10px; padding: 14px 22px; font-size: 16px; cursor: pointer; font-weight: 500;
+  box-shadow: 0 2px 6px rgba(31, 91, 214, .25);
+}
+.tch-btn-primary:hover { background: #1748b5; }
+
+.tch-list-card { padding: 22px 24px 18px; }
+.tch-card-title { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; color: #0a1633; margin-bottom: 18px; }
+.tch-card-title-icon { color: #1f5bd6; }
+
+.tch-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tch-table thead th {
+  text-align: left; background: #eef4fc; padding: 16px 14px; font-weight: 700; color: #0f1a33;
+}
+.tch-table thead th:first-child { border-radius: 8px 0 0 8px; }
+.tch-table thead th:last-child { border-radius: 0 8px 8px 0; }
+.tch-th-actions { text-align: center; }
+.tch-table td { padding: 18px 14px; border-bottom: 1px solid #eceff5; vertical-align: middle; color: #0f1a33; }
+.tch-table tbody tr:last-child td { border-bottom: none; }
+.tch-bold { font-weight: 600; }
+.tch-status-cell { display: flex; align-items: center; gap: 8px; }
+.tch-status-select {
+  border: 1px solid #e3e8f1; border-radius: 8px; padding: 4px 6px; font: inherit; font-size: 12px; color: #56627e;
+  background: #fff; cursor: pointer; max-width: 110px;
+}
+.tch-actions { text-align: center; white-space: nowrap; }
+.tch-icon-btn { background: none; border: none; cursor: pointer; color: #1f5bd6; padding: 6px; border-radius: 6px; display: inline-flex; }
+.tch-icon-btn:hover { background: #eef4fc; }
+.tch-icon-btn.tch-danger { color: #d32f2f; }
+
+.tch-pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid #eceff5; }
+.tch-pages { display: flex; align-items: center; gap: 6px; }
+.tch-pages button {
+  min-width: 34px; height: 34px; border: 1px solid #e3e8f1; background: #fff; border-radius: 8px;
+  color: #56627e; cursor: pointer; font-size: 14px;
+}
+.tch-pages button:disabled { opacity: .45; cursor: default; }
+.tch-pages button.active { background: #1f5bd6; color: #fff; border-color: #1f5bd6; }
+.tch-page-size { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #56627e; }
+.tch-page-size select { border: 1px solid #e3e8f1; border-radius: 8px; padding: 6px 10px; font: inherit; color: #0f1a33; background: #fff; }
+
+/* =====================================================
+   МОДАЛЬНОЕ ОКНО (форма добавления/редактирования)
+   ===================================================== */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(12, 42, 94, .45);
+  display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+}
+.modal {
+  background: #fff; border-radius: 16px; padding: 24px 26px; width: 640px; max-width: 100%;
+  display: flex; flex-direction: column; gap: 14px; box-shadow: 0 10px 30px rgba(10, 36, 82, .25);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; }
+.modal-head h2 { font-size: 20px; font-weight: 700; }
+.modal-head .icon-btn { background: none; border: none; cursor: pointer; font-size: 18px; color: #56627e; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.modal select, .modal textarea, .modal input {
+  width: 100%; padding: 10px 12px; border: 1px solid #d8deea; border-radius: 8px; font: inherit; background: #fff; color: #0f1a33;
+}
+.modal .field > span { color: #0f1a33; font-size: 14px; }
+.modal .field > span .req { color: #e53935; }
+.counter { align-self: flex-end; color: #6b7690; font-size: 12px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.btn { border: 1px solid transparent; border-radius: 10px; padding: 11px 18px; font-size: 15px; cursor: pointer; font-weight: 500; }
+.btn:disabled { opacity: .6; cursor: default; }
+.btn-primary { background: #1f5bd6; color: #fff; }
+.btn-outline { background: #fff; border-color: #d8deea; color: #1f5bd6; }
+
+/* =====================================================
+   АДАПТИВНОСТЬ
+   ===================================================== */
+@media (max-width: 1000px) {
+  .stu-body { flex-direction: column; }
+  .stu-sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; }
+  .stu-menu-item.active::before { display: none; }
+  .tch-app { flex-direction: column; }
+  .tch-sidebar { width: 100%; height: auto; position: static; }
+  .stu-header { height: auto; padding: 16px; flex-wrap: wrap; gap: 12px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .stu-table, .tch-table { display: block; overflow-x: auto; }
+}
+
+/* Телефоны */
+@media (max-width: 600px) {
+  .login-wrap { padding: 16px; }
+  .login-card { width: 100%; max-width: 380px; padding: 24px 20px; }
+  .login-card h1 { font-size: 20px; }
+  .login-card .logo-uni { height: 70px; }
+  .stu-app { padding: 12px; }
+  .stu-header-right { flex-wrap: wrap; gap: 12px; justify-content: flex-end; }
+  .stu-user { display: none; }
+  .stu-card { padding: 16px; }
+  .stu-title { font-size: 20px; }
+  .stu-sidebar { flex-wrap: wrap; }
+  .stu-sidebar { flex-wrap: wrap; width: 100%; box-sizing: border-box; }
+  .stu-header { width: 100%; box-sizing: border-box; }
+  .stu-logo { height: 52px; }
+  .stu-body { width: 100%; }
+  .stu-main { width: 100%; box-sizing: border-box; }
+  .tch-sidebar { width: 100%; box-sizing: border-box; }
+  .tch-main { width: 100%; box-sizing: border-box; }
+  .tch-topbar { width: 100%; box-sizing: border-box; }
+  .stu-menu-item { font-size: 14px; }
+  .tch-topbar { flex-wrap: wrap; gap: 8px; padding: 12px; }
+  .tch-topbar-title { font-size: 14px; }
+  .tch-content { padding: 12px; }
+  .tch-card { padding: 14px; }
+  .tch-add-card .tch-btn-primary { width: 100%; justify-content: center; }
+  .tch-pagination { flex-direction: column; gap: 10px; align-items: flex-start; }
+  .modal { width: calc(100vw - 24px); max-height: 92vh; overflow-y: auto; padding: 16px; }
+  .modal-actions { flex-direction: column-reverse; }
+  .modal-actions .btn { width: 100%; }
+}
+
+.login-card .logo-uni {
+  display: block;
+  margin: 0 auto 20px;
+  height: 100px;
+  width: auto;
+}
+
+.stu-nav svg {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.tch-sidebar {
+  position: relative;
+  overflow: hidden;
+  background-image: url('assets/icons/building.png');
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: auto 30%;
+}
+/* ===================== ���������� ===================== */
+.demo-overlay {
+  position: fixed; inset: 0; background: rgba(12, 42, 94, 0.45);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+.demo-modal {
+  background: #fff; border-radius: 14px; padding: 28px 36px; min-width: 280px;
+  display: flex; flex-direction: column; align-items: center; gap: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.demo-text { font-size: 20px; font-weight: 600; color: #0f1a33; }
+.demo-ok {
+  background: #1e5fd6; color: #fff; border: none; border-radius: 8px;
+  padding: 8px 28px; font-size: 15px; cursor: pointer;
+}
+.demo-ok:hover { background: #174bb0; }
+
+/* ===================== КОММЕНТАРИЙ СТУДЕНТА ===================== */
+.stu-comment-btn {
+  background: #fff; color: #1f5bd6; border: 1px solid #1f5bd6; border-radius: 8px;
+  padding: 6px 12px; font-size: 14px; cursor: pointer; white-space: nowrap;
+}
+.stu-comment-btn:hover { background: #1f5bd6; color: #fff; }
+.stu-no-comment { color: #8a94ab; }
+.stu-modal-overlay {
+  position: fixed; inset: 0; background: rgba(12, 42, 94, 0.45);
+  display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 16px;
+}
+.stu-modal {
+  background: #fff; border-radius: 14px; padding: 24px 26px; width: 480px; max-width: 100%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.stu-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.stu-modal-head h2 { font-size: 20px; margin: 0; }
+.stu-modal-close { background: none; border: none; cursor: pointer; font-size: 18px; color: #56627e; }
+.stu-modal-text { margin: 0; white-space: pre-wrap; word-break: break-word; font-size: 15px; line-height: 1.5; }

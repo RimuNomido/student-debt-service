@@ -1,0 +1,11 @@
+safronovve.ru {
+    # Все запросы к API отправляем на бэкенд (порт 4000, как видно из вашего docker ps)
+    handle /api/* {
+        reverse_proxy backend:4000
+    }
+
+    # Все остальные запросы (страницы React) отдаем фронтенду
+    handle {
+        reverse_proxy frontend:80
+    }
+}
