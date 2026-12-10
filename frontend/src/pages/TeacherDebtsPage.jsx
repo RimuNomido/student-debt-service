@@ -9,8 +9,8 @@ const POLL_MS = 15000; // данные обновляются с минимал�
 const PAGE_SIZES = [10, 20, 50];
 
 const STATUS_PILL = {
-  active: { label: 'На проверке', cls: 'pill-red' },
-  review: { label: 'На проверке', cls: 'pill-red' },
+  active: { label: 'Активна', cls: 'pill-red' },
+  review: { label: 'На проверке', cls: 'pill-yellow' },
   closed: { label: 'Закрыта', cls: 'pill-green' },
 };
 
